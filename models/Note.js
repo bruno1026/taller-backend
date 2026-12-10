@@ -23,6 +23,7 @@ const noteSchema = new mongoose.Schema({
   tieneGarantia: { type: Boolean, default: false },
   garantiaTiempo: { type: Number, default: 0 },
   garantiaUnidad: { type: String, default: "meses" },
+  incluirTerminos: { type: Boolean, default: true },
   incluirFirmas: { type: Boolean, default: true },
   total: Number,
   daños: [

@@ -384,7 +384,7 @@ export const generateNotePDF = (nota, workshop) => {
       // ==========================================
       //  TÉRMINOS Y CONDICIONES DE GARANTÍA
       // ==========================================
-      if (tieneGarantiaActiva) {
+      if (tieneGarantiaActiva && nota.incluirTerminos !== false) {
         const termsMargin = margin;
         const termsWidth = usableWidth;
         const requiredHeight = 175;
@@ -613,6 +613,7 @@ export const createNote = async (req, res) => {
       tieneGarantia,
       garantiaTiempo,
       garantiaUnidad,
+      incluirTerminos,
       incluirFirmas,
       daños = []
     } = req.body;
@@ -648,6 +649,7 @@ export const createNote = async (req, res) => {
           })(),
       garantiaTiempo: Number(garantiaTiempo) || 0,
       garantiaUnidad: garantiaUnidad || "meses",
+      incluirTerminos: incluirTerminos !== undefined ? Boolean(incluirTerminos) : true,
       incluirFirmas: incluirFirmas !== undefined ? Boolean(incluirFirmas) : true,
       total,
       daños,
@@ -745,6 +747,7 @@ export const updateNote = async (req, res) => {
       tieneGarantia,
       garantiaTiempo,
       garantiaUnidad,
+      incluirTerminos,
       incluirFirmas,
       daños = [],
       total
@@ -785,6 +788,7 @@ export const updateNote = async (req, res) => {
     }
     if (garantiaTiempo !== undefined) nota.garantiaTiempo = Number(garantiaTiempo);
     if (garantiaUnidad !== undefined) nota.garantiaUnidad = garantiaUnidad;
+    if (incluirTerminos !== undefined) nota.incluirTerminos = Boolean(incluirTerminos);
     if (incluirFirmas !== undefined) nota.incluirFirmas = Boolean(incluirFirmas);
     if (Array.isArray(daños)) nota.daños = daños;
 
